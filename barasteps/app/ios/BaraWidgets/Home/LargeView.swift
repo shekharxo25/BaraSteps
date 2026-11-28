@@ -1,3 +1,4 @@
+import BaraWidgetCore
 import SwiftUI
 
 /// Large (364 × 382): the medium content, this week's bars and the next-stop

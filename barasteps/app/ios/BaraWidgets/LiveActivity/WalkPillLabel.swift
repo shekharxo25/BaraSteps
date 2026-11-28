@@ -11,8 +11,13 @@ struct WalkPillLabel: View {
   var body: some View {
     Group {
       if let systemImage {
-        Label(title, systemImage: systemImage)
-          .labelStyle(CompactLabelStyle())
+        // Label has no (LocalizedStringResource, systemImage:) initializer; build it from views.
+        Label {
+          Text(title)
+        } icon: {
+          Image(systemName: systemImage)
+        }
+        .labelStyle(CompactLabelStyle())
       } else {
         Text(title)
       }

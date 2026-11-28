@@ -1,3 +1,4 @@
+import BaraWidgetCore
 import SwiftUI
 
 /// Medium (364 × 170): steps, trail to the next stop, Start walk, streak, Bara.

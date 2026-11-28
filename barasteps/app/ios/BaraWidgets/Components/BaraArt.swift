@@ -13,8 +13,8 @@ struct BaraArt: View {
 
   var body: some View {
     Image(pose.image)
-      .accentedDesaturated()
       .resizable()
+      .accentedDesaturated()
       .scaledToFit()
       .colorMultiply(colorScheme == .dark ? Color(white: 0.94) : .white)
       .frame(width: size, height: size)
