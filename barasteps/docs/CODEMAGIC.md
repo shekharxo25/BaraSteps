@@ -15,7 +15,7 @@ Windows can't build iOS apps, so the iPhone build runs on Codemagic's Macs. Conf
 3. **For TestFlight**, in addition:
    - App Store Connect › Users and Access › Integrations › create an API key with **App Manager** access.
    - Codemagic › Team settings › Team integrations › Developer Portal › Manage keys › add it, named
-     **`BaraSteps ASC key`** (or change `integrations.app_store_connect` in `codemagic.yaml` to your name).
+     **`Codemagic`** (the name `integrations.app_store_connect` in `codemagic.yaml` uses).
    - Codemagic › Code signing identities: add or let Codemagic fetch an **App Store distribution certificate** and
      **App Store profiles for both** `com.barasteps.barasteps` and `com.barasteps.barasteps.widgets`
      (the extension needs its own profile; Codemagic matches it from the main bundle id).
