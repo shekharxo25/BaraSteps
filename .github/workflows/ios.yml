@@ -1,0 +1,61 @@
+# Unsigned iOS build of BaraSteps (app + WidgetKit extension) on a macOS runner.
+# Signing and TestFlight run on Codemagic (codemagic.yaml); this only proves it compiles.
+name: iOS build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ios-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  ios:
+    runs-on: macos-15
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: 3.41.4
+          channel: stable
+          cache: true
+
+      - name: Xcode version
+        run: xcodebuild -version
+
+      - name: Wire the widget extension and flavors into the Xcode project
+        run: |
+          sudo gem install xcodeproj -v '>= 1.27'
+          ruby barasteps/tool/ios/add_widget_target.rb
+
+      - name: Widget core tests (Swift, shared test_vectors)
+        working-directory: barasteps/packages/bara_widget_core_swift
+        run: swift test
+
+      - name: Flutter analyze and tests
+        working-directory: barasteps/app
+        run: |
+          flutter config --enable-swift-package-manager
+          flutter pub get
+          flutter analyze
+          flutter test
+
+      - name: Build iOS (dev flavor, device, no code signing)
+        working-directory: barasteps/app
+        run: flutter build ios --flavor dev --release --no-codesign
+
+      - name: Upload Xcode logs on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: xcode-logs
+          path: ~/Library/Logs/DiagnosticReports
+          if-no-files-found: ignore
