@@ -52,6 +52,13 @@ jobs:
         working-directory: barasteps/app
         run: flutter build ios --flavor dev --release --no-codesign
 
+      - name: Check the widget extension is embedded
+        working-directory: barasteps/app
+        run: |
+          ls -la build/ios/iphoneos/Runner.app/PlugIns
+          test -d build/ios/iphoneos/Runner.app/PlugIns/BaraWidgets.appex
+          /usr/libexec/PlistBuddy -c 'Print :NSExtension:NSExtensionPointIdentifier' build/ios/iphoneos/Runner.app/PlugIns/BaraWidgets.appex/Info.plist
+
       - name: Upload Xcode logs on failure
         if: failure()
         uses: actions/upload-artifact@v4
