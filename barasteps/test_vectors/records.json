@@ -1,0 +1,15 @@
+{
+  "suite": "records",
+  "version": 1,
+  "description": "Personal records. Input {steps:{date:n}, walks:[{id, day, durationSec, steps}]}; expected {bestDay:{date, steps}|null, bestWeek:{weekStart, steps}|null, longestWalk:id|null}. Ties: best day/week -> earliest; longest walk -> more steps, then earlier day, then smaller id. Zero-step days and zero-duration walks never set a record. Weeks run Monday-Sunday; 2026-11-02 and 2026-11-09 are Mondays.",
+  "cases": [
+    { "name": "no data", "input": { "steps": {}, "walks": [] }, "expected": { "bestDay": null, "bestWeek": null, "longestWalk": null } },
+    { "name": "only zero days and zero-length walks", "input": { "steps": { "2026-11-02": 0, "2026-11-03": 0 }, "walks": [{ "id": "w1", "day": "2026-11-02", "durationSec": 0, "steps": 50 }] }, "expected": { "bestDay": null, "bestWeek": null, "longestWalk": null } },
+    { "name": "tied best day goes to the earliest", "input": { "steps": { "2026-11-05": 9000, "2026-11-03": 9000, "2026-11-04": 1000 }, "walks": [] }, "expected": { "bestDay": { "date": "2026-11-03", "steps": 9000 }, "bestWeek": { "weekStart": "2026-11-02", "steps": 19000 }, "longestWalk": null } },
+    { "name": "Sunday belongs to the week that started on Monday", "input": { "steps": { "2026-11-02": 5000, "2026-11-08": 5000, "2026-11-09": 8000 }, "walks": [] }, "expected": { "bestDay": { "date": "2026-11-09", "steps": 8000 }, "bestWeek": { "weekStart": "2026-11-02", "steps": 10000 }, "longestWalk": null } },
+    { "name": "tied best week goes to the earliest", "input": { "steps": { "2026-11-10": 6000, "2026-11-04": 6000 }, "walks": [] }, "expected": { "bestDay": { "date": "2026-11-04", "steps": 6000 }, "bestWeek": { "weekStart": "2026-11-02", "steps": 6000 }, "longestWalk": null } },
+    { "name": "longest walk by duration", "input": { "steps": {}, "walks": [{ "id": "w1", "day": "2026-11-03", "durationSec": 1800, "steps": 3000 }, { "id": "w3", "day": "2026-11-05", "durationSec": 2400, "steps": 0 }, { "id": "w2", "day": "2026-11-04", "durationSec": 1800, "steps": 3500 }] }, "expected": { "bestDay": null, "bestWeek": null, "longestWalk": "w3" } },
+    { "name": "equal duration: more steps wins", "input": { "steps": {}, "walks": [{ "id": "w1", "day": "2026-11-03", "durationSec": 1800, "steps": 3000 }, { "id": "w2", "day": "2026-11-04", "durationSec": 1800, "steps": 3500 }] }, "expected": { "bestDay": null, "bestWeek": null, "longestWalk": "w2" } },
+    { "name": "equal duration and steps: earlier day, then smaller id", "input": { "steps": {}, "walks": [{ "id": "c", "day": "2026-11-04", "durationSec": 600, "steps": 900 }, { "id": "b", "day": "2026-11-03", "durationSec": 600, "steps": 900 }, { "id": "a", "day": "2026-11-03", "durationSec": 600, "steps": 900 }] }, "expected": { "bestDay": null, "bestWeek": null, "longestWalk": "a" } }
+  ]
+}

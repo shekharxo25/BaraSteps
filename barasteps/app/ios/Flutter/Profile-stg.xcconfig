@@ -1,0 +1,3 @@
+// Profile build of flavor 'stg' (Xcode configuration 'Profile-stg', used by `flutter build --flavor stg`).
+#include "Generated.xcconfig"
+#include "../Flavors/stg.xcconfig"

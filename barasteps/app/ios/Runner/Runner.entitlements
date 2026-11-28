@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<!-- HealthKit, read-only (steps + walking distance). -->
+	<key>com.apple.developer.healthkit</key>
+	<true/>
+	<key>com.apple.developer.healthkit.access</key>
+	<array/>
+	<!-- Hourly HKObserverQuery wake-ups that update the widget snapshot (plan section 4). -->
+	<key>com.apple.developer.healthkit.background-delivery</key>
+	<true/>
+	<!-- Sign in with Apple (native, plan section 7). -->
+	<key>com.apple.developer.applesignin</key>
+	<array>
+		<string>Default</string>
+	</array>
+	<!-- Shared with the BaraWidgets extension; one group per flavor (ios/Flavors/*.xcconfig). -->
+	<key>com.apple.security.application-groups</key>
+	<array>
+		<string>$(BARA_APP_GROUP)</string>
+	</array>
+</dict>
+</plist>

@@ -1,0 +1,6 @@
+// Flavor 'stg' (plan section 9). Included by Flutter/<Config>-stg.xcconfig for Runner and BaraWidgets.
+// Replace the com.barasteps.barasteps prefix with the registered bundle-ID prefix (plan section 15).
+BARA_FLAVOR = stg
+BARA_BUNDLE_ID = com.barasteps.barasteps.stg
+BARA_APP_GROUP = group.com.barasteps.barasteps.stg
+BARA_DISPLAY_NAME = BaraSteps Stg

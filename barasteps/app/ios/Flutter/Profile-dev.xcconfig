@@ -1,0 +1,3 @@
+// Profile build of flavor 'dev' (Xcode configuration 'Profile-dev', used by `flutter build --flavor dev`).
+#include "Generated.xcconfig"
+#include "../Flavors/dev.xcconfig"

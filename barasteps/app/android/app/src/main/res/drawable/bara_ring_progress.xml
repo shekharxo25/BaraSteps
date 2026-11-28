@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Goal ring for the 2x2 widget (44 dp, 6 dp stroke). Level-driven, so a RemoteViews ProgressBar can set it. -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:id="@android:id/background">
+        <shape android:shape="ring" android:innerRadius="15.5dp" android:thickness="6dp" android:useLevel="false">
+            <solid android:color="@color/bara_widget_track" />
+        </shape>
+    </item>
+    <item android:id="@android:id/progress">
+        <rotate android:fromDegrees="270" android:toDegrees="270" android:pivotX="50%" android:pivotY="50%">
+            <shape android:shape="ring" android:innerRadius="15.5dp" android:thickness="6dp" android:useLevel="true">
+                <solid android:color="@color/bara_widget_ring" />
+            </shape>
+        </rotate>
+    </item>
+</layer-list>

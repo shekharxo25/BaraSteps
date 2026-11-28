@@ -1,0 +1,10 @@
+{
+  "images" : [
+    { "idiom" : "universal", "filename" : "bara_glyph_sleepy.svg" }
+  ],
+  "info" : { "author" : "xcode", "version" : 1 },
+  "properties" : {
+    "template-rendering-intent" : "template",
+    "preserves-vector-representation" : true
+  }
+}

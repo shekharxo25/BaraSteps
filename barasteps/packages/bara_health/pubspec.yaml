@@ -1,0 +1,27 @@
+name: bara_health
+description: "BaraSteps in-house health plugin: read-only HealthKit / Health Connect steps and distance, live walks, background refresh and the widget snapshot."
+version: 0.1.0
+publish_to: none
+
+environment:
+  sdk: ^3.11.1
+  flutter: '>=3.41.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+  pigeon: 27.3.0
+
+flutter:
+  plugin:
+    platforms:
+      android:
+        package: com.barasteps.bara_health
+        pluginClass: BaraHealthPlugin
+      ios:
+        pluginClass: BaraHealthPlugin

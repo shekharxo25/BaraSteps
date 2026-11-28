@@ -1,0 +1,18 @@
+{
+  "suite": "provisional",
+  "version": 1,
+  "description": "A day D is provisional until 06:00 local on D+2. Input {zone, day, now}; expected {finalAt, final}. final = now >= finalAt.",
+  "cases": [
+    { "name": "New York one second before final", "input": { "zone": "America/New_York", "day": "2026-11-24", "now": "2026-11-26T10:59:59Z" }, "expected": { "finalAt": "2026-11-26T11:00:00Z", "final": false } },
+    { "name": "New York exactly final", "input": { "zone": "America/New_York", "day": "2026-11-24", "now": "2026-11-26T11:00:00Z" }, "expected": { "finalAt": "2026-11-26T11:00:00Z", "final": true } },
+    { "name": "New York D+2 is spring-forward day (06:00 EDT)", "input": { "zone": "America/New_York", "day": "2026-03-06", "now": "2026-03-08T10:00:00Z" }, "expected": { "finalAt": "2026-03-08T10:00:00Z", "final": true } },
+    { "name": "New York D+2 is fall-back day (06:00 EST)", "input": { "zone": "America/New_York", "day": "2026-10-30", "now": "2026-11-01T10:30:00Z" }, "expected": { "finalAt": "2026-11-01T11:00:00Z", "final": false } },
+    { "name": "London D+2 is fall-back day", "input": { "zone": "Europe/London", "day": "2026-10-23", "now": "2026-10-25T06:00:00Z" }, "expected": { "finalAt": "2026-10-25T06:00:00Z", "final": true } },
+    { "name": "London D+2 is spring-forward day", "input": { "zone": "Europe/London", "day": "2026-03-27", "now": "2026-03-29T05:30:00Z" }, "expected": { "finalAt": "2026-03-29T05:00:00Z", "final": true } },
+    { "name": "Lord Howe D+2 is half-hour DST start", "input": { "zone": "Australia/Lord_Howe", "day": "2026-10-02", "now": "2026-10-03T18:59:00Z" }, "expected": { "finalAt": "2026-10-03T19:00:00Z", "final": false } },
+    { "name": "Kiritimati finalises 25 h before Pago Pago for the same date", "input": { "zone": "Pacific/Kiritimati", "day": "2026-11-24", "now": "2026-11-25T16:00:00Z" }, "expected": { "finalAt": "2026-11-25T16:00:00Z", "final": true } },
+    { "name": "Pago Pago same date still provisional", "input": { "zone": "Pacific/Pago_Pago", "day": "2026-11-24", "now": "2026-11-25T16:00:00Z" }, "expected": { "finalAt": "2026-11-26T17:00:00Z", "final": false } },
+    { "name": "Kiritimati D+2 was skipped: 06:00 resolves forward into 1995-01-01", "input": { "zone": "Pacific/Kiritimati", "day": "1994-12-29", "now": "1994-12-31T15:59:59Z" }, "expected": { "finalAt": "1994-12-31T16:00:00Z", "final": false } },
+    { "name": "today is never final", "input": { "zone": "Europe/London", "day": "2026-11-26", "now": "2026-11-26T23:59:00Z" }, "expected": { "finalAt": "2026-11-28T06:00:00Z", "final": false } }
+  ]
+}

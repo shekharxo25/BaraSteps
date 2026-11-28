@@ -1,0 +1,18 @@
+{
+  "suite": "streak_nudges",
+  "version": 1,
+  "description": "Which check-in message to show next. Input {catalog:[id] or 'default', history:[id] oldest first}; expected {pick}. Least recently shown wins: an id never shown comes first (catalog order), otherwise the id whose last showing is oldest. Ids not in the catalog are ignored. With >= 2 ids the pick never equals the last one shown. catalog 'default' means the seven built-in ids streak_1..streak_7 in that order.",
+  "cases": [
+    {"name": "nothing shown yet", "input": {"catalog": ["a", "b", "c"], "history": []}, "expected": {"pick": "a"}},
+    {"name": "next unseen in catalog order", "input": {"catalog": ["a", "b", "c"], "history": ["a"]}, "expected": {"pick": "b"}},
+    {"name": "still one unseen", "input": {"catalog": ["a", "b", "c"], "history": ["a", "b"]}, "expected": {"pick": "c"}},
+    {"name": "all seen: the oldest goes next", "input": {"catalog": ["a", "b", "c"], "history": ["a", "b", "c"]}, "expected": {"pick": "a"}},
+    {"name": "all seen, repeated history", "input": {"catalog": ["a", "b", "c"], "history": ["a", "b", "c", "a"]}, "expected": {"pick": "b"}},
+    {"name": "never the one just shown", "input": {"catalog": ["a", "b", "c"], "history": ["b", "c", "a"]}, "expected": {"pick": "b"}},
+    {"name": "longer history", "input": {"catalog": ["a", "b", "c"], "history": ["a", "b", "c", "a", "b"]}, "expected": {"pick": "c"}},
+    {"name": "retired ids in history are ignored", "input": {"catalog": ["a", "b", "c"], "history": ["x", "a", "y"]}, "expected": {"pick": "b"}},
+    {"name": "same id shown many times", "input": {"catalog": ["a", "b", "c"], "history": ["c", "c", "c"]}, "expected": {"pick": "a"}},
+    {"name": "a one-message catalog can only repeat", "input": {"catalog": ["a"], "history": ["a"]}, "expected": {"pick": "a"}},
+    {"name": "the seven built-in messages, after a full cycle and one more", "input": {"catalog": "default", "history": ["streak_1", "streak_2", "streak_3", "streak_4", "streak_5", "streak_6", "streak_7", "streak_3"]}, "expected": {"pick": "streak_1"}}
+  ]
+}

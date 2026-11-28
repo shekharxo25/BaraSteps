@@ -1,0 +1,91 @@
+# Codemagic CI for BaraSteps. Repo layout: barasteps/ (Flutter app in barasteps/app, local packages in
+# barasteps/packages) and brand/ (logo kit). Setup steps: barasteps/docs/CODEMAGIC.md. This file overrides any Workflow Editor settings.
+
+definitions:
+  env: &env
+    flutter: 3.41.4          # the version this project is developed and tested with
+    xcode: latest
+    cocoapods: default
+  scripts:
+    - &wire_ios
+      name: Wire the widget extension and dev/stg/prod flavors into the Xcode project
+      script: |
+        gem install xcodeproj -v '>= 1.27'
+        ruby barasteps/tool/ios/add_widget_target.rb
+    - &flutter_checks
+      name: Flutter analyze and tests
+      script: |
+        cd barasteps/app
+        flutter config --enable-swift-package-manager
+        flutter pub get
+        flutter analyze
+        flutter test
+    - &swift_tests
+      name: Widget core tests (Swift, shared test_vectors)
+      script: |
+        cd barasteps/packages/bara_widget_core_swift
+        swift test
+
+workflows:
+  # Every push and pull request: proves the iOS app and its widgets compile on a Mac. No signing needed.
+  ios-unsigned:
+    name: iOS build, unsigned (app + widgets)
+    instance_type: mac_mini_m2
+    max_build_duration: 60
+    environment: *env
+    triggering:
+      events:
+        - push
+        - pull_request
+      cancel_previous_builds: true
+    scripts:
+      - *wire_ios
+      - *flutter_checks
+      - *swift_tests
+      - name: Build iOS (dev flavor, device, no code signing)
+        script: |
+          cd barasteps/app
+          flutter build ios --flavor dev --release --no-codesign
+    artifacts:
+      - barasteps/app/build/ios/iphoneos/*.app
+      - /tmp/xcodebuild_logs/*.log
+
+  # Manual: signed prod build to TestFlight. Needs the App Store Connect API key integration (barasteps/docs/CODEMAGIC.md).
+  ios-testflight:
+    name: iOS release to TestFlight (prod)
+    instance_type: mac_mini_m2
+    max_build_duration: 90
+    integrations:
+      app_store_connect: BaraSteps ASC key   # the key's name under Team integrations > Developer Portal
+    environment:
+      <<: *env
+      ios_signing:
+        distribution_type: app_store
+        # Also picks up the widget extension's profile (com.barasteps.barasteps.widgets).
+        bundle_identifier: com.barasteps.barasteps
+      vars:
+        APP_STORE_APPLE_ID: 6840391516      # the app's Apple ID from App Store Connect
+    scripts:
+      - *wire_ios
+      - *flutter_checks
+      - *swift_tests
+      - name: Apply signing profiles to the Xcode project
+        script: xcode-project use-profiles
+      - name: Build the IPA
+        script: |
+          cd barasteps/app
+          BUILD_NUMBER=$(($(app-store-connect get-latest-app-store-build-number "$APP_STORE_APPLE_ID") + 1))
+          flutter build ipa --flavor prod --release \
+            --build-name=0.1.0 \
+            --build-number=$BUILD_NUMBER \
+            --obfuscate --split-debug-info=build/symbols \
+            --export-options-plist=/Users/builder/export_options.plist
+    artifacts:
+      - barasteps/app/build/ios/ipa/*.ipa
+      - barasteps/app/build/symbols/**
+      - /tmp/xcodebuild_logs/*.log
+    publishing:
+      app_store_connect:
+        auth: integration
+        submit_to_testflight: true
+        submit_to_app_store: false

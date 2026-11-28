@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  One responsive widget: 2x2, 4x2 (default) and 4x3 (W4, W5). minWidth/minHeight are the
+  pre-Android-12 default size (4x2); it can shrink to 2x2 and grow to 4x3.
+  updatePeriodMillis (30 min, the platform minimum) moves Bara and the light through the day;
+  new step data arrives through bara_health's broadcast (see BaraWidgetReceiver).
+-->
+<appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
+    android:description="@string/bara_widget_description"
+    android:initialLayout="@layout/glance_default_loading_layout"
+    android:minWidth="250dp"
+    android:minHeight="110dp"
+    android:minResizeWidth="110dp"
+    android:minResizeHeight="110dp"
+    android:maxResizeWidth="400dp"
+    android:maxResizeHeight="330dp"
+    android:targetCellWidth="4"
+    android:targetCellHeight="2"
+    android:resizeMode="horizontal|vertical"
+    android:widgetCategory="home_screen|keyguard"
+    android:previewImage="@drawable/bara_walking"
+    android:previewLayout="@layout/bara_widget_preview"
+    android:updatePeriodMillis="1800000" />

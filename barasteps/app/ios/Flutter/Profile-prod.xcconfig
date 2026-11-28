@@ -1,0 +1,3 @@
+// Profile build of flavor 'prod' (Xcode configuration 'Profile-prod', used by `flutter build --flavor prod`).
+#include "Generated.xcconfig"
+#include "../Flavors/prod.xcconfig"

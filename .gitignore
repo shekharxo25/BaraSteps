@@ -1,0 +1,5 @@
+# Root extras (app-level ignores live in barasteps/.gitignore)
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db

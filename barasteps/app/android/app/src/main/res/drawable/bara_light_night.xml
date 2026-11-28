@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Scene light 'night' (tokens widget.sceneLight.night), drawn over the scene. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <gradient android:angle="270" android:startColor="@color/bara_light_night_top" android:endColor="@color/bara_light_night_bottom" />
+</shape>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Steps in Nunito ExtraBold (Glance Text can't use bundled fonts). Size set per layout at runtime. -->
+<TextView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/bara_steps"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:fontFamily="@font/nunito_extrabold"
+    android:includeFontPadding="false"
+    android:letterSpacing="-0.01"
+    android:maxLines="1"
+    android:textColor="@color/bara_widget_text"
+    android:textSize="30sp" />

@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Picker preview (Android 12+), the 4x2 midday state from W4. Static; no data. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/bara_widget_background">
+    <ImageView
+        android:layout_width="140dp"
+        android:layout_height="match_parent"
+        android:layout_gravity="end"
+        android:scaleType="centerCrop"
+        android:src="@drawable/scene_wide"
+        android:importantForAccessibility="no" />
+    <ImageView
+        android:layout_width="104dp"
+        android:layout_height="104dp"
+        android:layout_gravity="end|bottom"
+        android:layout_marginEnd="18dp"
+        android:src="@drawable/bara_walking"
+        android:importantForAccessibility="no" />
+    <LinearLayout
+        android:layout_width="190dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="16dp"
+        android:layout_marginTop="14dp"
+        android:orientation="vertical">
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:fontFamily="@font/nunito_extrabold"
+            android:includeFontPadding="false"
+            android:text="@string/bara_widget_preview_steps"
+            android:textColor="@color/bara_widget_text"
+            android:textSize="34sp" />
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/bara_widget_preview_caption"
+            android:textColor="@color/bara_widget_text2"
+            android:textSize="13sp" />
+        <ProgressBar
+            style="?android:attr/progressBarStyleHorizontal"
+            android:layout_width="match_parent"
+            android:layout_height="8dp"
+            android:layout_marginTop="14dp"
+            android:maxHeight="8dp"
+            android:minHeight="8dp"
+            android:max="1000"
+            android:progress="660"
+            android:progressDrawable="@drawable/bara_trail_progress" />
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="@string/bara_widget_preview_stop"
+            android:textColor="@color/bara_widget_text2"
+            android:textSize="12sp" />
+    </LinearLayout>
+</FrameLayout>

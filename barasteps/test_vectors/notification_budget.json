@@ -1,0 +1,19 @@
+{
+  "suite": "notification_budget",
+  "version": 1,
+  "description": "Two notifications a day at most, protecting the channel, and the streak check-in at most once a day. Input {kind: streakRisk|other, sentToday, riskPending, checkInSentToday}; expected {allowed}. allowed = sentToday < 2 AND (kind == streakRisk ? NOT checkInSentToday : (NOT riskPending OR checkInSentToday OR sentToday < 1)). While the streak is at risk and the check-in has not gone out, the last slot is kept for it; once it has gone out, it is never sent again that day and the slot is free.",
+  "cases": [
+    {"name": "check-in, nothing sent yet", "input": {"kind": "streakRisk", "sentToday": 0, "riskPending": true, "checkInSentToday": false}, "expected": {"allowed": true}},
+    {"name": "check-in uses the reserved slot", "input": {"kind": "streakRisk", "sentToday": 1, "riskPending": true, "checkInSentToday": false}, "expected": {"allowed": true}},
+    {"name": "check-in over the cap", "input": {"kind": "streakRisk", "sentToday": 2, "riskPending": true, "checkInSentToday": false}, "expected": {"allowed": false}},
+    {"name": "other, first slot", "input": {"kind": "other", "sentToday": 0, "riskPending": true, "checkInSentToday": false}, "expected": {"allowed": true}},
+    {"name": "other cannot take the reserved slot", "input": {"kind": "other", "sentToday": 1, "riskPending": true, "checkInSentToday": false}, "expected": {"allowed": false}},
+    {"name": "other may take the second slot when nothing is at risk", "input": {"kind": "other", "sentToday": 1, "riskPending": false, "checkInSentToday": false}, "expected": {"allowed": true}},
+    {"name": "other over the cap", "input": {"kind": "other", "sentToday": 2, "riskPending": false, "checkInSentToday": false}, "expected": {"allowed": false}},
+    {"name": "check-in kind with no risk is still within budget", "input": {"kind": "streakRisk", "sentToday": 0, "riskPending": false, "checkInSentToday": false}, "expected": {"allowed": true}},
+    {"name": "check-in already sent today: never a second one", "input": {"kind": "streakRisk", "sentToday": 1, "riskPending": true, "checkInSentToday": true}, "expected": {"allowed": false}},
+    {"name": "check-in already sent, even with nothing else sent and no risk flag", "input": {"kind": "streakRisk", "sentToday": 1, "riskPending": false, "checkInSentToday": true}, "expected": {"allowed": false}},
+    {"name": "after the check-in, the reserved slot is free for other notifications", "input": {"kind": "other", "sentToday": 1, "riskPending": true, "checkInSentToday": true}, "expected": {"allowed": true}},
+    {"name": "check-in plus one other: cap reached", "input": {"kind": "other", "sentToday": 2, "riskPending": true, "checkInSentToday": true}, "expected": {"allowed": false}}
+  ]
+}

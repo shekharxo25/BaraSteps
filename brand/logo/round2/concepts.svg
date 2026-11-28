@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1600" height="840" viewBox="0 0 1600 840"><defs><filter id="grey"><feColorMatrix type="saturate" values="0"/></filter></defs><rect width="1600" height="840" fill="#f7f7f4"/><text x="60" y="78" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="40" font-weight="700" fill="#161616">Logo concepts</text><text x="60" y="116" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="20" fill="#6b6b6b">Concepts for review — pick a direction (or tell me what you like in each).</text><rect x="60" y="150" width="474.667" height="630" rx="18" fill="#fff" stroke="#161616" stroke-width="2"/><g filter="url(#grey)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" x="90" y="190" width="414.667" height="300" preserveAspectRatio="xMidYMid meet">
+  <rect fill="#000" x="58" y="168" width="22" height="46" rx="11" transform="rotate(20 69 172)"/>
+  <rect fill="#000" x="88" y="168" width="22" height="46" rx="11"/>
+  <rect fill="#000" x="132" y="168" width="22" height="46" rx="11"/>
+  <rect fill="#000" x="160" y="164" width="22" height="42" rx="11" transform="rotate(-30 171 168)"/>
+  <rect fill="#000" x="32" y="104" width="160" height="84" rx="42"/>
+  <g transform="rotate(-15 186 104)">
+    <path fill="#000" fill-rule="evenodd" d="M172 70H160A15 15 0 0 1 190 70H208A26 26 0 0 1 234 96V118A26 26 0 0 1 208 144H160A24 24 0 0 1 136 120V106A36 36 0 0 1 172 70Z
+      M176 100A10 10 0 0 1 196 100Z  M219 92A5 5 0 1 0 229 92A5 5 0 1 0 219 92Z  M204.91 125.93L217.63 123.23A3.5 3.5 0 0 1 219.09 130.07L206.37 132.77A3.5 3.5 0 0 1 204.91 125.93Z"/>
+  </g>
+</svg></g><g filter="url(#grey)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" x="90" y="516" width="64" height="64" preserveAspectRatio="xMidYMid meet">
+  <rect fill="#000" x="58" y="168" width="22" height="46" rx="11" transform="rotate(20 69 172)"/>
+  <rect fill="#000" x="88" y="168" width="22" height="46" rx="11"/>
+  <rect fill="#000" x="132" y="168" width="22" height="46" rx="11"/>
+  <rect fill="#000" x="160" y="164" width="22" height="42" rx="11" transform="rotate(-30 171 168)"/>
+  <rect fill="#000" x="32" y="104" width="160" height="84" rx="42"/>
+  <g transform="rotate(-15 186 104)">
+    <path fill="#000" fill-rule="evenodd" d="M172 70H160A15 15 0 0 1 190 70H208A26 26 0 0 1 234 96V118A26 26 0 0 1 208 144H160A24 24 0 0 1 136 120V106A36 36 0 0 1 172 70Z
+      M176 100A10 10 0 0 1 196 100Z  M219 92A5 5 0 1 0 229 92A5 5 0 1 0 219 92Z  M204.91 125.93L217.63 123.23A3.5 3.5 0 0 1 219.09 130.07L206.37 132.77A3.5 3.5 0 0 1 204.91 125.93Z"/>
+  </g>
+</svg></g><text x="122" y="600" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" fill="#8a8a8a" text-anchor="middle">64px</text><g filter="url(#grey)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" x="180" y="548" width="32" height="32" preserveAspectRatio="xMidYMid meet">
+  <rect fill="#000" x="58" y="168" width="22" height="46" rx="11" transform="rotate(20 69 172)"/>
+  <rect fill="#000" x="88" y="168" width="22" height="46" rx="11"/>
+  <rect fill="#000" x="132" y="168" width="22" height="46" rx="11"/>
+  <rect fill="#000" x="160" y="164" width="22" height="42" rx="11" transform="rotate(-30 171 168)"/>
+  <rect fill="#000" x="32" y="104" width="160" height="84" rx="42"/>
+  <g transform="rotate(-15 186 104)">
+    <path fill="#000" fill-rule="evenodd" d="M172 70H160A15 15 0 0 1 190 70H208A26 26 0 0 1 234 96V118A26 26 0 0 1 208 144H160A24 24 0 0 1 136 120V106A36 36 0 0 1 172 70Z
+      M176 100A10 10 0 0 1 196 100Z  M219 92A5 5 0 1 0 229 92A5 5 0 1 0 219 92Z  M204.91 125.93L217.63 123.23A3.5 3.5 0 0 1 219.09 130.07L206.37 132.77A3.5 3.5 0 0 1 204.91 125.93Z"/>
+  </g>
+</svg></g><text x="196" y="600" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" fill="#8a8a8a" text-anchor="middle">32px</text><g filter="url(#grey)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" x="238" y="564" width="16" height="16" preserveAspectRatio="xMidYMid meet">
+  <rect fill="#000" x="58" y="168" width="22" height="46" rx="11" transform="rotate(20 69 172)"/>
+  <rect fill="#000" x="88" y="168" width="22" height="46" rx="11"/>
+  <rect fill="#000" x="132" y="168" width="22" height="46" rx="11"/>
+  <rect fill="#000" x="160" y="164" width="22" height="42" rx="11" transform="rotate(-30 171 168)"/>
+  <rect fill="#000" x="32" y="104" width="160" height="84" rx="42"/>
+  <g transform="rotate(-15 186 104)">
+    <path fill="#000" fill-rule="evenodd" d="M172 70H160A15 15 0 0 1 190 70H208A26 26 0 0 1 234 96V118A26 26 0 0 1 208 144H160A24 24 0 0 1 136 120V106A36 36 0 0 1 172 70Z
+      M176 100A10 10 0 0 1 196 100Z  M219 92A5 5 0 1 0 229 92A5 5 0 1 0 219 92Z  M204.91 125.93L217.63 123.23A3.5 3.5 0 0 1 219.09 130.07L206.37 132.77A3.5 3.5 0 0 1 204.91 125.93Z"/>
+  </g>
+</svg></g><text x="246" y="600" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" fill="#8a8a8a" text-anchor="middle">16px</text><text x="90.0" y="636" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="26" font-weight="700" fill="#161616">A · Strut</text><text x="90.0" y="664" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="15" font-weight="700" fill="#161616" letter-spacing="1.5">RECOMMENDED</text><text x="90.0" y="698" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="19" fill="#555">Bara mid-stride, chin up, happy eyes shut:</text><text x="90.0" y="724" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="19" fill="#555">enjoying the walk a little too much.</text><rect x="562.667" y="150" width="474.667" height="630" rx="18" fill="#fff" stroke="#e4e4e0" stroke-width="1"/><g filter="url(#grey)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" x="592.667" y="190" width="414.667" height="300" preserveAspectRatio="xMidYMid meet">
+  <path fill="#000" fill-rule="evenodd" d="M20.00 128.00A108.00 108.00 0 1 0 236.00 128.00A108.00 108.00 0 1 0 20.00 128.00Z M95.44 89.08H98.40A11.84 11.84 0 0 1 122.08 89.08H176.84A22.20 22.20 0 0 1 199.04 111.28V152.72A22.20 22.20 0 0 1 176.84 174.92H104.32A47.36 47.36 0 0 1 56.96 127.56A38.48 38.48 0 0 1 95.44 89.08Z"/>
+  <path fill="#000" d="M138.36 115.72H163.52A12.58 12.58 0 1 1 138.36 115.72Z M180.54 120.16A5.92 5.92 0 1 0 192.38 120.16A5.92 5.92 0 1 0 180.54 120.16Z"/>
+</svg></g><g filter="url(#grey)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" x="592.667" y="516" width="64" height="64" preserveAspectRatio="xMidYMid meet">
+  <path fill="#000" fill-rule="evenodd" d="M20.00 128.00A108.00 108.00 0 1 0 236.00 128.00A108.00 108.00 0 1 0 20.00 128.00Z M95.44 89.08H98.40A11.84 11.84 0 0 1 122.08 89.08H176.84A22.20 22.20 0 0 1 199.04 111.28V152.72A22.20 22.20 0 0 1 176.84 174.92H104.32A47.36 47.36 0 0 1 56.96 127.56A38.48 38.48 0 0 1 95.44 89.08Z"/>
+  <path fill="#000" d="M138.36 115.72H163.52A12.58 12.58 0 1 1 138.36 115.72Z M180.54 120.16A5.92 5.92 0 1 0 192.38 120.16A5.92 5.92 0 1 0 180.54 120.16Z"/>
+</svg></g><text x="624.667" y="600" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" fill="#8a8a8a" text-anchor="middle">64px</text><g filter="url(#grey)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" x="682.667" y="548" width="32" height="32" preserveAspectRatio="xMidYMid meet">
+  <path fill="#000" fill-rule="evenodd" d="M20.00 128.00A108.00 108.00 0 1 0 236.00 128.00A108.00 108.00 0 1 0 20.00 128.00Z M95.44 89.08H98.40A11.84 11.84 0 0 1 122.08 89.08H176.84A22.20 22.20 0 0 1 199.04 111.28V152.72A22.20 22.20 0 0 1 176.84 174.92H104.32A47.36 47.36 0 0 1 56.96 127.56A38.48 38.48 0 0 1 95.44 89.08Z"/>
+  <path fill="#000" d="M138.36 115.72H163.52A12.58 12.58 0 1 1 138.36 115.72Z M180.54 120.16A5.92 5.92 0 1 0 192.38 120.16A5.92 5.92 0 1 0 180.54 120.16Z"/>
+</svg></g><text x="698.667" y="600" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" fill="#8a8a8a" text-anchor="middle">32px</text><g filter="url(#grey)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" x="740.667" y="564" width="16" height="16" preserveAspectRatio="xMidYMid meet">
+  <path fill="#000" fill-rule="evenodd" d="M20.00 128.00A108.00 108.00 0 1 0 236.00 128.00A108.00 108.00 0 1 0 20.00 128.00Z M95.44 89.08H98.40A11.84 11.84 0 0 1 122.08 89.08H176.84A22.20 22.20 0 0 1 199.04 111.28V152.72A22.20 22.20 0 0 1 176.84 174.92H104.32A47.36 47.36 0 0 1 56.96 127.56A38.48 38.48 0 0 1 95.44 89.08Z"/>
+  <path fill="#000" d="M138.36 115.72H163.52A12.58 12.58 0 1 1 138.36 115.72Z M180.54 120.16A5.92 5.92 0 1 0 192.38 120.16A5.92 5.92 0 1 0 180.54 120.16Z"/>
+</svg></g><text x="748.667" y="600" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" fill="#8a8a8a" text-anchor="middle">16px</text><text x="592.6666666666667" y="636" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="26" font-weight="700" fill="#161616">B · Mon</text><text x="592.6666666666667" y="670" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="19" fill="#555">Bara&#x27;s head cut from a solid circle like a</text><text x="592.6666666666667" y="696" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="19" fill="#555">Japanese family crest, wearing a satisfied</text><text x="592.6666666666667" y="722" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="19" fill="#555">half-lidded look.</text><rect x="1065.33" y="150" width="474.667" height="630" rx="18" fill="#fff" stroke="#e4e4e0" stroke-width="1"/><g filter="url(#grey)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" x="1095.33" y="190" width="414.667" height="300" preserveAspectRatio="xMidYMid meet"><title>BaraSteps Side-eye</title>
+  <g transform="translate(0 -6)">
+  <path fill="#000" fill-rule="evenodd" d="M84 84H88A16 16 0 0 1 120 84H194A30 30 0 0 1 224 114V170A30 30 0 0 1 194 200H96A64 64 0 0 1 32 136A52 52 0 0 1 84 84Z M145 118H175A17 17 0 1 1 145 118Z M151.38 93.55L170.69 98.72A4.0 4.0 0 0 1 168.62 106.45L149.31 101.28A4.0 4.0 0 0 1 151.38 93.55Z M203.00 124.00A6.00 6.00 0 1 0 215.00 124.00A6.00 6.00 0 1 0 203.00 124.00Z M194.27 174.32L207.80 177.95A4.0 4.0 0 0 1 205.73 185.68L192.20 182.05A4.0 4.0 0 0 1 194.27 174.32Z"/>
+  <circle fill="#000" cx="153" cy="129" r="9"/>
+  </g>
+</svg></g><g filter="url(#grey)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" x="1095.33" y="516" width="64" height="64" preserveAspectRatio="xMidYMid meet"><title>BaraSteps Side-eye</title>
+  <g transform="translate(0 -6)">
+  <path fill="#000" fill-rule="evenodd" d="M84 84H88A16 16 0 0 1 120 84H194A30 30 0 0 1 224 114V170A30 30 0 0 1 194 200H96A64 64 0 0 1 32 136A52 52 0 0 1 84 84Z M145 118H175A17 17 0 1 1 145 118Z M151.38 93.55L170.69 98.72A4.0 4.0 0 0 1 168.62 106.45L149.31 101.28A4.0 4.0 0 0 1 151.38 93.55Z M203.00 124.00A6.00 6.00 0 1 0 215.00 124.00A6.00 6.00 0 1 0 203.00 124.00Z M194.27 174.32L207.80 177.95A4.0 4.0 0 0 1 205.73 185.68L192.20 182.05A4.0 4.0 0 0 1 194.27 174.32Z"/>
+  <circle fill="#000" cx="153" cy="129" r="9"/>
+  </g>
+</svg></g><text x="1127.33" y="600" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" fill="#8a8a8a" text-anchor="middle">64px</text><g filter="url(#grey)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" x="1185.33" y="548" width="32" height="32" preserveAspectRatio="xMidYMid meet"><title>BaraSteps Side-eye</title>
+  <g transform="translate(0 -6)">
+  <path fill="#000" fill-rule="evenodd" d="M84 84H88A16 16 0 0 1 120 84H194A30 30 0 0 1 224 114V170A30 30 0 0 1 194 200H96A64 64 0 0 1 32 136A52 52 0 0 1 84 84Z M145 118H175A17 17 0 1 1 145 118Z M151.38 93.55L170.69 98.72A4.0 4.0 0 0 1 168.62 106.45L149.31 101.28A4.0 4.0 0 0 1 151.38 93.55Z M203.00 124.00A6.00 6.00 0 1 0 215.00 124.00A6.00 6.00 0 1 0 203.00 124.00Z M194.27 174.32L207.80 177.95A4.0 4.0 0 0 1 205.73 185.68L192.20 182.05A4.0 4.0 0 0 1 194.27 174.32Z"/>
+  <circle fill="#000" cx="153" cy="129" r="9"/>
+  </g>
+</svg></g><text x="1201.33" y="600" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" fill="#8a8a8a" text-anchor="middle">32px</text><g filter="url(#grey)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" x="1243.33" y="564" width="16" height="16" preserveAspectRatio="xMidYMid meet"><title>BaraSteps Side-eye</title>
+  <g transform="translate(0 -6)">
+  <path fill="#000" fill-rule="evenodd" d="M84 84H88A16 16 0 0 1 120 84H194A30 30 0 0 1 224 114V170A30 30 0 0 1 194 200H96A64 64 0 0 1 32 136A52 52 0 0 1 84 84Z M145 118H175A17 17 0 1 1 145 118Z M151.38 93.55L170.69 98.72A4.0 4.0 0 0 1 168.62 106.45L149.31 101.28A4.0 4.0 0 0 1 151.38 93.55Z M203.00 124.00A6.00 6.00 0 1 0 215.00 124.00A6.00 6.00 0 1 0 203.00 124.00Z M194.27 174.32L207.80 177.95A4.0 4.0 0 0 1 205.73 185.68L192.20 182.05A4.0 4.0 0 0 1 194.27 174.32Z"/>
+  <circle fill="#000" cx="153" cy="129" r="9"/>
+  </g>
+</svg></g><text x="1251.33" y="600" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" fill="#8a8a8a" text-anchor="middle">16px</text><text x="1095.3333333333335" y="636" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="26" font-weight="700" fill="#161616">C · Side-eye</text><text x="1095.3333333333335" y="670" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="19" fill="#555">Bara glancing back at you, one brow raised:</text><text x="1095.3333333333335" y="696" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="19" fill="#555">&#x27;oh, you&#x27;re walking today?&#x27;</text></svg>

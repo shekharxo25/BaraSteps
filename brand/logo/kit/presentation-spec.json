@@ -1,0 +1,33 @@
+{
+  "brand": "BaraSteps",
+  "tagline": "Walk with Bara",
+  "brief": "A walking companion for iOS and Android. You walk, and Bara the capybara walks a cozy journey with you. The mark should feel playful and cheeky, warm and encouraging, crafted and premium, and work as an app icon, on Lock Screen widgets and on the App Store page.",
+  "adjectives": ["playful", "cheeky", "warm", "crafted"],
+  "industry": "consumer-app",
+  "nav": ["How it works", "Journeys", "Download"],
+  "brand_color": "#C87539",
+  "tile_color": "#29231F",
+  "greyscale": false,
+  "final": true,
+  "concepts": [
+    {
+      "name": "Side-eye",
+      "symbol": "symbol-colour.svg",
+      "lockup": "lockup-horizontal-colour.svg",
+      "stacked": "lockup-stacked-colour.svg",
+      "avatar": "app-icon-ios-1024.svg",
+      "symbol_on_tile": "symbol-on-dark.svg",
+      "symbol_on_dark": "symbol-on-dark.svg",
+      "lockup_on_dark": "lockup-horizontal-on-dark.svg",
+      "idea": "Bara glances back at you, one brow up: oh, you're walking today?",
+      "rationale": [
+        "Cheeky: the lifted lid, the side glance and the raised brow give Bara attitude without ever looking sad",
+        "Warm: soft corners and a small smile; Caramel on Vanilla instead of the category's blues and greens",
+        "Crafted: one radius family, 15 degree angles, and a custom wordmark whose tilted e echoes the brow",
+        "Distinct: profile and asymmetric, where most mascot marks face forward in mirror symmetry"
+      ]
+    }
+  ],
+  "recommendation": "Side-eye, with the small cut for 48 px and below and the filled eye on dark backgrounds.",
+  "next_steps": ["Trademark search on the symbol and the name", "Swap the app icon into the iOS and Android builds", "Optional: outline the wordmark strokes in Figma or Illustrator for print"]
+}

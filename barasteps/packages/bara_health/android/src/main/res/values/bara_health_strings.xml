@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The app can override any of these by defining the same name. -->
+<resources>
+    <string name="bara_health_rationale_title">How BaraSteps uses your health data</string>
+    <string name="bara_health_rationale_text">BaraSteps reads your steps and walking distance from Health Connect to show your daily progress, keep your streak and move Bara along your journey. It also reads them in the background so your home-screen widget stays up to date. BaraSteps never writes to Health Connect, never reads your location and never uses your health data for advertising.</string>
+    <string name="bara_health_privacy_policy">Privacy policy</string>
+    <string name="bara_health_walk_channel">Walks</string>
+</resources>

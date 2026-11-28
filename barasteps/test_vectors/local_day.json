@@ -1,0 +1,45 @@
+{
+  "suite": "local_day",
+  "version": 1,
+  "description": "Calendar arithmetic, day length / hourly buckets, instant-to-day mapping and local-time resolution across DST and the date line. Ops: dayLength {zone,date} -> {minutes,buckets,start}; fromInstant {zone,instant} -> {date}; resolveLocal {zone,date,hour,minute} -> {instant}; addDays {date,days} -> {date}; weekStart {date} -> {date,isoWeekday}.",
+  "cases": [
+    { "name": "New York normal day", "input": { "op": "dayLength", "zone": "America/New_York", "date": "2026-07-15" }, "expected": { "minutes": 1440, "buckets": 24, "start": "2026-07-15T04:00:00Z" } },
+    { "name": "New York spring forward has 23 buckets", "input": { "op": "dayLength", "zone": "America/New_York", "date": "2026-03-08" }, "expected": { "minutes": 1380, "buckets": 23, "start": "2026-03-08T05:00:00Z" } },
+    { "name": "New York fall back has 25 buckets", "input": { "op": "dayLength", "zone": "America/New_York", "date": "2026-11-01" }, "expected": { "minutes": 1500, "buckets": 25, "start": "2026-11-01T04:00:00Z" } },
+    { "name": "London spring forward", "input": { "op": "dayLength", "zone": "Europe/London", "date": "2026-03-29" }, "expected": { "minutes": 1380, "buckets": 23, "start": "2026-03-29T00:00:00Z" } },
+    { "name": "London fall back", "input": { "op": "dayLength", "zone": "Europe/London", "date": "2026-10-25" }, "expected": { "minutes": 1500, "buckets": 25, "start": "2026-10-24T23:00:00Z" } },
+    { "name": "Lord Howe half-hour DST end: 24.5 h, 25 buckets", "input": { "op": "dayLength", "zone": "Australia/Lord_Howe", "date": "2026-04-05" }, "expected": { "minutes": 1470, "buckets": 25, "start": "2026-04-04T13:00:00Z" } },
+    { "name": "Lord Howe half-hour DST start: 23.5 h, 24 buckets", "input": { "op": "dayLength", "zone": "Australia/Lord_Howe", "date": "2026-10-04" }, "expected": { "minutes": 1410, "buckets": 24, "start": "2026-10-03T13:30:00Z" } },
+    { "name": "Kiritimati normal day (UTC+14)", "input": { "op": "dayLength", "zone": "Pacific/Kiritimati", "date": "2026-11-26" }, "expected": { "minutes": 1440, "buckets": 24, "start": "2026-11-25T10:00:00Z" } },
+    { "name": "Pago Pago normal day (UTC-11)", "input": { "op": "dayLength", "zone": "Pacific/Pago_Pago", "date": "2026-11-26" }, "expected": { "minutes": 1440, "buckets": 24, "start": "2026-11-26T11:00:00Z" } },
+    { "name": "Kiritimati skipped 1994-12-31 when it crossed the date line: 0 buckets", "input": { "op": "dayLength", "zone": "Pacific/Kiritimati", "date": "1994-12-31" }, "expected": { "minutes": 0, "buckets": 0, "start": "1994-12-31T10:00:00Z" } },
+
+    { "name": "same instant is the 27th in Kiritimati", "input": { "op": "fromInstant", "zone": "Pacific/Kiritimati", "instant": "2026-11-26T10:30:00Z" }, "expected": { "date": "2026-11-27" } },
+    { "name": "same instant is the 25th in Pago Pago", "input": { "op": "fromInstant", "zone": "Pacific/Pago_Pago", "instant": "2026-11-26T10:30:00Z" }, "expected": { "date": "2026-11-25" } },
+    { "name": "Kiritimati last second of a day", "input": { "op": "fromInstant", "zone": "Pacific/Kiritimati", "instant": "2026-11-26T09:59:59Z" }, "expected": { "date": "2026-11-26" } },
+    { "name": "Pago Pago first second of a day", "input": { "op": "fromInstant", "zone": "Pacific/Pago_Pago", "instant": "2026-11-26T11:00:00Z" }, "expected": { "date": "2026-11-26" } },
+    { "name": "Kiritimati just before the 1994 jump", "input": { "op": "fromInstant", "zone": "Pacific/Kiritimati", "instant": "1994-12-31T09:59:59Z" }, "expected": { "date": "1994-12-30" } },
+    { "name": "Kiritimati just after the 1994 jump skips a date", "input": { "op": "fromInstant", "zone": "Pacific/Kiritimati", "instant": "1994-12-31T10:00:00Z" }, "expected": { "date": "1995-01-01" } },
+    { "name": "New York repeated 01:30 EDT", "input": { "op": "fromInstant", "zone": "America/New_York", "instant": "2026-11-01T05:30:00Z" }, "expected": { "date": "2026-11-01" } },
+    { "name": "New York last minute of the 25-hour day", "input": { "op": "fromInstant", "zone": "America/New_York", "instant": "2026-11-02T04:59:00Z" }, "expected": { "date": "2026-11-01" } },
+    { "name": "London midnight after spring forward", "input": { "op": "fromInstant", "zone": "Europe/London", "instant": "2026-03-29T23:00:00Z" }, "expected": { "date": "2026-03-30" } },
+    { "name": "Lord Howe midnight at DST end", "input": { "op": "fromInstant", "zone": "Australia/Lord_Howe", "instant": "2026-04-04T13:00:00Z" }, "expected": { "date": "2026-04-05" } },
+    { "name": "Lord Howe one minute before", "input": { "op": "fromInstant", "zone": "Australia/Lord_Howe", "instant": "2026-04-04T12:59:00Z" }, "expected": { "date": "2026-04-04" } },
+
+    { "name": "New York gap time shifts forward (02:30 -> 03:30 EDT)", "input": { "op": "resolveLocal", "zone": "America/New_York", "date": "2026-03-08", "hour": 2, "minute": 30 }, "expected": { "instant": "2026-03-08T07:30:00Z" } },
+    { "name": "New York ambiguous time takes the first occurrence", "input": { "op": "resolveLocal", "zone": "America/New_York", "date": "2026-11-01", "hour": 1, "minute": 30 }, "expected": { "instant": "2026-11-01T05:30:00Z" } },
+    { "name": "Lord Howe half-hour gap shifts forward 30 min", "input": { "op": "resolveLocal", "zone": "Australia/Lord_Howe", "date": "2026-10-04", "hour": 2, "minute": 15 }, "expected": { "instant": "2026-10-03T15:45:00Z" } },
+    { "name": "Lord Howe ambiguous half hour takes the first occurrence", "input": { "op": "resolveLocal", "zone": "Australia/Lord_Howe", "date": "2026-04-05", "hour": 1, "minute": 45 }, "expected": { "instant": "2026-04-04T14:45:00Z" } },
+    { "name": "London ordinary time", "input": { "op": "resolveLocal", "zone": "Europe/London", "date": "2026-07-01", "hour": 6, "minute": 0 }, "expected": { "instant": "2026-07-01T05:00:00Z" } },
+
+    { "name": "end of February", "input": { "op": "addDays", "date": "2026-02-28", "days": 1 }, "expected": { "date": "2026-03-01" } },
+    { "name": "leap day", "input": { "op": "addDays", "date": "2028-02-28", "days": 1 }, "expected": { "date": "2028-02-29" } },
+    { "name": "year end", "input": { "op": "addDays", "date": "2026-12-31", "days": 1 }, "expected": { "date": "2027-01-01" } },
+    { "name": "backwards over a month", "input": { "op": "addDays", "date": "2026-03-01", "days": -1 }, "expected": { "date": "2026-02-28" } },
+    { "name": "across a DST change is one calendar step", "input": { "op": "addDays", "date": "2026-03-08", "days": 1 }, "expected": { "date": "2026-03-09" } },
+    { "name": "Thursday's week starts Monday", "input": { "op": "weekStart", "date": "2026-11-26" }, "expected": { "date": "2026-11-23", "isoWeekday": 4 } },
+    { "name": "Monday starts its own week", "input": { "op": "weekStart", "date": "2026-11-23" }, "expected": { "date": "2026-11-23", "isoWeekday": 1 } },
+    { "name": "Sunday ends the week", "input": { "op": "weekStart", "date": "2026-11-29" }, "expected": { "date": "2026-11-23", "isoWeekday": 7 } },
+    { "name": "week spanning a year end", "input": { "op": "weekStart", "date": "2027-01-01" }, "expected": { "date": "2026-12-28", "isoWeekday": 5 } }
+  ]
+}

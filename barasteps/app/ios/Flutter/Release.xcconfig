@@ -1,0 +1,3 @@
+#include "Generated.xcconfig"
+// Unflavored builds use prod identifiers.
+#include "../Flavors/prod.xcconfig"

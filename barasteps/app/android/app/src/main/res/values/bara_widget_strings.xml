@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="bara_widget_label">Today with Bara</string>
+    <string name="bara_widget_description">Today\'s steps and the trail to the next stop.</string>
+    <string name="bara_widget_preview_steps" translatable="false">4,380</string>
+    <string name="bara_widget_preview_caption">of 8,000 steps today</string>
+    <string name="bara_widget_preview_stop">Lantern Bath in 3,520</string>
+</resources>

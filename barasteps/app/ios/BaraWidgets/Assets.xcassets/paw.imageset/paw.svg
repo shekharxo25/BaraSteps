@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">
+  <!-- Paw (Icon.dc.html `paw`, filled): pad and four toes. Template image source for the widgets
+       and the Start walk control, and the drawing to trace into the custom SF Symbol
+       (see app/ios/BaraWidgets/README.md, "Paw symbol"). Android uses the same paths
+       (res/drawable/ic_bara_paw.xml). -->
+  <path fill="#000000" d="M12 12.6c2.9 0 5.2 2.3 5.2 4.6 0 1.8-1.4 2.8-2.9 2.8-.9 0-1.5-.5-2.3-.5s-1.4.5-2.3.5c-1.5 0-2.9-1-2.9-2.8 0-2.3 2.3-4.6 5.2-4.6z"/>
+  <path fill="#000000" d="M5.9 9.4a1.6 2 0 1 0 3.2 0 1.6 2 0 1 0-3.2 0zM9.4 6.6a1.6 2 0 1 0 3.2 0 1.6 2 0 1 0-3.2 0z"/>
+  <path fill="#000000" d="M11.4 6.6a1.6 2 0 1 0 3.2 0 1.6 2 0 1 0-3.2 0zM14.9 9.4a1.6 2 0 1 0 3.2 0 1.6 2 0 1 0-3.2 0z"/>
+</svg>

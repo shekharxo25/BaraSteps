@@ -1,0 +1,13 @@
+{
+  "suite": "retention",
+  "version": 1,
+  "description": "Day-N retention (the guideline's one number is day 7). Input {signupDay, activeDays:[date], day}; expected {retained} = signupDay + day is in activeDays (signup day is day 0; calendar days in the user's zone).",
+  "cases": [
+    {"name": "active exactly on day 7", "input": {"signupDay": "2026-12-01", "activeDays": ["2026-12-01", "2026-12-08"], "day": 7}, "expected": {"retained": true}},
+    {"name": "active on days 6 and 8 only", "input": {"signupDay": "2026-12-01", "activeDays": ["2026-12-07", "2026-12-09"], "day": 7}, "expected": {"retained": false}},
+    {"name": "signup day alone", "input": {"signupDay": "2026-12-01", "activeDays": ["2026-12-01"], "day": 7}, "expected": {"retained": false}},
+    {"name": "day 7 across a month and year end", "input": {"signupDay": "2026-12-28", "activeDays": ["2027-01-04"], "day": 7}, "expected": {"retained": true}},
+    {"name": "day 0 is the signup day", "input": {"signupDay": "2026-12-01", "activeDays": ["2026-12-01"], "day": 0}, "expected": {"retained": true}},
+    {"name": "day 30", "input": {"signupDay": "2026-11-01", "activeDays": ["2026-12-01"], "day": 30}, "expected": {"retained": true}}
+  ]
+}

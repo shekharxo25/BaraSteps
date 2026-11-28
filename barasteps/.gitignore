@@ -1,0 +1,42 @@
+# Build output
+build/
+**/build/
+.dart_tool/
+**/.dart_tool/
+.packages
+.flutter-plugins
+.flutter-plugins-dependencies
+**/.swiftpm/
+**/.build/
+
+# Android
+**/android/.gradle/
+**/android/local.properties
+**/android/captures/
+*.jks
+*.keystore
+key.properties
+
+# iOS
+**/ios/Pods/
+**/ios/Flutter/Generated.xcconfig
+**/ios/Flutter/flutter_export_environment.sh
+**/ios/Flutter/ephemeral/
+**/xcuserdata/
+*.mobileprovision
+*.p12
+*.p8
+*.cer
+
+# Secrets and env
+.env
+.env.*
+env/*.json
+!env/*.example.json
+
+# IDE / OS
+.idea/
+*.iml
+.vscode/
+.DS_Store
+Thumbs.db
